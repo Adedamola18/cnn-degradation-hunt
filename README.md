@@ -24,7 +24,7 @@ This study asks two questions:
 - Depth helped a plain CNN. On CIFAR-10, 6 convolutions beat 2 by 18.1 points of test accuracy (90.98% against 72.84%), with 4% fewer parameters.
 - The 16-layer plain network did not degrade. On Tiny ImageNet-200, it ended with a lower training loss than the 8-layer network (0.782 against 1.307) and 2.2 points higher test accuracy.
 - The shortcuts helped anyway. The residual network started from identical weights and saw identical batches. It had a lower training loss at all 25 epochs and 2.8 points higher test accuracy (59.90% against 57.10%). It cost 1.6% more parameters and 16% more time per epoch.
-- The gradients show why. At initialization, the gradient norm of the plain network fell by a factor of 3.2 from the first convolution to the last ones. The profile of the residual network was almost flat, with a factor of 1.3.
+- The gradients suggest a reason. At initialization, the gradient norm of the plain network fell by a factor of 3.2 from the first convolution to the last ones. The profile of the residual network was flatter, with a factor of 1.3.
 
 At 16 layers with BatchNorm, degradation did not appear. The hunt continues at greater depth (see [Next steps](#next-steps)).
 
@@ -41,7 +41,7 @@ At 16 layers with BatchNorm, degradation did not appear. The hunt continues at g
 
 ![CIFAR-10 learning curves](results/cifar10_depth/curves.png)
 
-A unit after the last convolution of CNN-A sees a 10x10 pixel patch. A unit of CNN-B sees the whole 32x32 image. The training and validation losses of CNN-A stay almost equal, so its limit is capacity, not overfitting.
+A unit after the last convolution of CNN-A sees an 8x8 pixel patch. A unit of CNN-B sees the whole 32x32 image. The training and validation losses of CNN-A stay almost equal, so its limit is capacity, not overfitting.
 
 ### Tiny ImageNet-200: plain depth and shortcuts
 
@@ -62,7 +62,7 @@ The residual network led the plain network of the same depth at every epoch:
 | CNN-C16 training loss | 5.116 | 3.755 | 2.833 | 2.058 | 1.162 | 0.782 |
 | ResNet-R16 training loss | 4.433 | 2.943 | 2.306 | 1.699 | 0.987 | **0.632** |
 
-The gap was largest early in training (0.81 at epoch 5) and narrowed as the learning rate decayed. The gap between validation and training loss was similar for both networks (1.05 against 0.99). The shortcuts improved optimization. They did not act as a regularizer.
+The gap was largest early in training (0.82 at epoch 6) and narrowed as the learning rate decayed. The gap between validation and training loss was similar for both networks (1.05 against 0.99). The shortcuts improved optimization. They did not act as a regularizer.
 
 ### Gradient flow
 
@@ -101,7 +101,7 @@ Every convolution is 3x3 and is followed by BatchNorm and ReLU. Every network en
 - ResNet-R16 starts from the exact initial weights of CNN-C16. Only the four projection shortcuts are new.
 - Every model of a dataset sees the same batches in the same order, with the same crops and flips.
 - The learning rate was chosen on validation data, with the deeper plain network of each dataset. If this choice favors one network, it favors the plain one.
-- The test sets were read once, by `experiments/evaluate.py`, after all models and settings were fixed.
+- The test sets were used only for the final evaluation, by `experiments/evaluate.py`, after all models and settings were fixed.
 
 ### Training configuration
 
