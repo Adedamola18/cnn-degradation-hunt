@@ -1,0 +1,24 @@
+CNN-A: 1,193,226 trainable parameters, input 3x32x32
+  layer                          kernel           channels     output   parameters
+  conv                           3x3, stride 1    3 -> 256     32x32         6,912
+  max pool                       2x2, stride 2                 16x16             0
+  conv                           3x3, stride 1    256 -> 512   16x16     1,179,648
+  max pool                       2x2, stride 2                 8x8               0
+  global average pool + linear                    512 -> 10    1x1           5,130
+  all BatchNorm layers                                                       1,536
+CNN-B: 1,148,874 trainable parameters, input 3x32x32
+  layer                          kernel           channels     output   parameters
+  conv                           3x3, stride 1    3 -> 64      32x32         1,728
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  max pool                       2x2, stride 2                 16x16             0
+  conv                           3x3, stride 1    64 -> 128    16x16        73,728
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  max pool                       2x2, stride 2                 8x8               0
+  conv                           3x3, stride 1    128 -> 256   8x8         294,912
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  global average pool + linear                    256 -> 10    1x1           2,570
+  all BatchNorm layers                                                       1,792
+
+Final epoch (training loss and accuracy on a fixed 5,000-image training subset, evaluation mode):
+  CNN-A: train loss 0.7392, train acc 0.7466, val loss 0.7721, val acc 0.7324, lowest val loss 0.7721 at epoch 25, training time 17.9 min
+  CNN-B: train loss 0.0568, train acc 0.9828, val loss 0.2687, val acc 0.9166, lowest val loss 0.2687 at epoch 25, training time 9.3 min

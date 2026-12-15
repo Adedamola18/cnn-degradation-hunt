@@ -1,0 +1,56 @@
+{
+ "tiny": {
+  "model": "CNN-C16",
+  "runs": [
+   {
+    "lr": 0.02,
+    "epochs": 3,
+    "train_loss": 3.672109375,
+    "val_loss": 3.716355859375,
+    "val_acc": 0.1683
+   },
+   {
+    "lr": 0.05,
+    "epochs": 3,
+    "train_loss": 3.174324609375,
+    "val_loss": 3.2787171875,
+    "val_acc": 0.241
+   },
+   {
+    "lr": 0.1,
+    "epochs": 3,
+    "train_loss": 3.1427853515625,
+    "val_loss": 3.24522265625,
+    "val_acc": 0.2479
+   }
+  ],
+  "selected_lr": 0.1
+ },
+ "cifar10": {
+  "model": "CNN-B",
+  "runs": [
+   {
+    "lr": 0.02,
+    "epochs": 5,
+    "train_loss": 0.599426171875,
+    "val_loss": 0.63505986328125,
+    "val_acc": 0.7804
+   },
+   {
+    "lr": 0.05,
+    "epochs": 5,
+    "train_loss": 0.45866689453125,
+    "val_loss": 0.513957763671875,
+    "val_acc": 0.82
+   },
+   {
+    "lr": 0.1,
+    "epochs": 5,
+    "train_loss": 0.401808984375,
+    "val_loss": 0.45857294921875,
+    "val_acc": 0.8394
+   }
+  ],
+  "selected_lr": 0.1
+ }
+}

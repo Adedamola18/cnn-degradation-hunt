@@ -1,0 +1,6 @@
+Pause and resume check (CNN-B, 3 epochs, 6,400 CIFAR-10 training images):
+  the second run was stopped after epoch 1 and restarted with the same command
+  epochs completed: uninterrupted 3, paused and resumed 3
+  training loss per epoch, uninterrupted: [1.7955, 1.4814, 1.3156]
+  training loss per epoch, resumed:       [1.7955, 1.4814, 1.3156]
+  largest difference: training loss 0.00e+00, validation loss 0.00e+00, weights 0.00e+00

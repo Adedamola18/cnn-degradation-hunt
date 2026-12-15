@@ -1,0 +1,81 @@
+{
+ "CIFAR-10": [
+  {
+   "model": "CNN-A",
+   "parameters": 1193226,
+   "train_loss": 0.739158642578125,
+   "train_acc": 0.7466,
+   "val_loss": 0.77213310546875,
+   "val_acc": 0.7324,
+   "test_loss": 0.7963576171875,
+   "test_acc": 0.7284,
+   "macro_precision": 0.727917660408557,
+   "macro_recall": 0.7283999999999999,
+   "macro_f1": 0.7270843821324617,
+   "minutes": 17.90014308888931,
+   "seconds_per_epoch": 42.96034341333434
+  },
+  {
+   "model": "CNN-B",
+   "parameters": 1148874,
+   "train_loss": 0.0568322998046875,
+   "train_acc": 0.9828,
+   "val_loss": 0.2686915283203125,
+   "val_acc": 0.9166,
+   "test_loss": 0.2887496826171875,
+   "test_acc": 0.9098,
+   "macro_precision": 0.910112715638801,
+   "macro_recall": 0.9098,
+   "macro_f1": 0.909864440921328,
+   "minutes": 9.292416653518254,
+   "seconds_per_epoch": 22.30179996844381
+  }
+ ],
+ "Tiny ImageNet-200": [
+  {
+   "model": "CNN-C8",
+   "parameters": 1224616,
+   "train_loss": 1.30734619140625,
+   "train_acc": 0.6697,
+   "val_loss": 1.8987423828125,
+   "val_acc": 0.5407,
+   "test_loss": 1.847679296875,
+   "test_acc": 0.549,
+   "macro_precision": 0.5483439401251856,
+   "macro_recall": 0.5489999999999999,
+   "macro_f1": 0.545546403000313,
+   "minutes": 35.537932238914074,
+   "seconds_per_epoch": 85.29103737339378
+  },
+  {
+   "model": "CNN-C16",
+   "parameters": 2793256,
+   "train_loss": 0.781683203125,
+   "train_acc": 0.8074,
+   "val_loss": 1.7705947265625,
+   "val_acc": 0.57,
+   "test_loss": 1.74132421875,
+   "test_acc": 0.571,
+   "macro_precision": 0.5728435516561909,
+   "macro_recall": 0.571,
+   "macro_f1": 0.5693972899409095,
+   "minutes": 68.70573085765355,
+   "seconds_per_epoch": 164.8937540583685
+  },
+  {
+   "model": "ResNet-R16",
+   "parameters": 2837320,
+   "train_loss": 0.6320287109375,
+   "train_acc": 0.8446,
+   "val_loss": 1.6826541015625,
+   "val_acc": 0.5918,
+   "test_loss": 1.65456015625,
+   "test_acc": 0.599,
+   "macro_precision": 0.6035455247207018,
+   "macro_recall": 0.599,
+   "macro_f1": 0.598335583682096,
+   "minutes": 79.65768951802747,
+   "seconds_per_epoch": 191.17845484326594
+  }
+ ]
+}

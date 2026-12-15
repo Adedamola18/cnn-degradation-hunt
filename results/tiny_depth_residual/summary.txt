@@ -1,0 +1,118 @@
+CNN-C8: 1,224,616 trainable parameters, input 3x64x64
+  layer                          kernel           channels     output   parameters
+  conv                           3x3, stride 1    3 -> 32      64x64           864
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  conv                           3x3, stride 2    32 -> 64     32x32        18,432
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  conv                           3x3, stride 2    64 -> 128    16x16        73,728
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  conv                           3x3, stride 2    128 -> 256   8x8         294,912
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  global average pool + linear                    256 -> 200   1x1          51,400
+  all BatchNorm layers                                                       1,920
+CNN-C16: 2,793,256 trainable parameters, input 3x64x64
+  layer                          kernel           channels     output   parameters
+  conv                           3x3, stride 1    3 -> 32      64x64           864
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  conv                           3x3, stride 2    32 -> 64     32x32        18,432
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  conv                           3x3, stride 2    64 -> 128    16x16        73,728
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  conv                           3x3, stride 2    128 -> 256   8x8         294,912
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  global average pool + linear                    256 -> 200   1x1          51,400
+  all BatchNorm layers                                                       3,840
+ResNet-R16: 2,837,320 trainable parameters, input 3x64x64
+  layer                          kernel           channels     output   parameters
+  conv                           3x3, stride 1    3 -> 32      64x64           864
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  projection                     1x1, stride 1    3 -> 32      64x64            96
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  conv                           3x3, stride 1    32 -> 32     64x64         9,216
+  conv                           3x3, stride 2    32 -> 64     32x32        18,432
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  projection                     1x1, stride 2    32 -> 64     32x32         2,048
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  conv                           3x3, stride 1    64 -> 64     32x32        36,864
+  conv                           3x3, stride 2    64 -> 128    16x16        73,728
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  projection                     1x1, stride 2    64 -> 128    16x16         8,192
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  conv                           3x3, stride 1    128 -> 128   16x16       147,456
+  conv                           3x3, stride 2    128 -> 256   8x8         294,912
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  projection                     1x1, stride 2    128 -> 256   8x8          32,768
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  conv                           3x3, stride 1    256 -> 256   8x8         589,824
+  global average pool + linear                    256 -> 200   1x1          51,400
+  all BatchNorm layers                                                       4,800
+
+Final epoch (training loss and accuracy on a fixed 10,000-image training subset, evaluation mode):
+  CNN-C8: running train loss 1.3858, train loss 1.3073, train acc 0.6697, val loss 1.8987, val acc 0.5407, training time 35.5 min
+  CNN-C16: running train loss 0.8716, train loss 0.7817, train acc 0.8074, val loss 1.7706, val acc 0.5700, training time 68.7 min
+  ResNet-R16: running train loss 0.7126, train loss 0.6320, train acc 0.8446, val loss 1.6827, val acc 0.5918, training time 79.7 min
+
+Training loss per epoch (fixed training subset, evaluation mode):
+  epoch      CNN-C8     CNN-C16  ResNet-R16
+      1      4.3837      5.1157      4.4332
+      2      3.7816      4.2922      3.7404
+      3      3.5616      3.9597      3.4824
+      4      3.1946      3.6186      3.1776
+      5      3.4892      3.7554      2.9431
+      6      3.1611      3.6196      2.7955
+      7      3.1549      3.0774      2.6205
+      8      2.9291      3.0312      2.4428
+      9      2.8008      3.1209      2.5123
+     10      3.0208      2.8333      2.3058
+     11      3.0758      3.0371      2.7996
+     12      2.6088      2.4276      2.1692
+     13      2.4235      2.6705      2.1174
+     14      2.3193      2.3199      1.9188
+     15      2.2203      2.0584      1.6990
+     16      2.1999      1.8197      1.7221
+     17      1.8904      1.6574      1.5180
+     18      1.7859      1.5123      1.2853
+     19      1.6833      1.2895      1.1435
+     20      1.5674      1.1621      0.9870
+     21      1.4729      1.0429      0.8404
+     22      1.3875      0.9007      0.7350
+     23      1.3331      0.8171      0.6627
+     24      1.3137      0.7896      0.6372
+     25      1.3073      0.7817      0.6320
+
+Gradient norms of convolution 2 (early) and convolution 15 (late); epoch 0 is the initialization:
+  epoch     CNN-C16 early      CNN-C16 late  ResNet-R16 early   ResNet-R16 late
+      0           0.16204           0.06422           0.10257           0.09840
+      1           0.26581           0.54713           0.27650           0.61142
+      2           0.28082           0.59590           0.33671           0.73582
+      3           0.21987           0.67460           0.30676           0.81701
+      4           0.24092           0.70913           0.23893           0.83411
+      5           0.23269           0.78495           0.22216           0.89335
+      6           0.22968           0.83105           0.26551           0.95231
+      7           0.25534           0.88811           0.25005           0.96966
+      8           0.30020           0.92765           0.22973           0.98719
+      9           0.27590           0.97660           0.26275           1.13760
+     10           0.27481           1.03297           0.32101           1.13214
+     11           0.29674           1.08757           0.27682           1.19394
+     12           0.26679           1.19152           0.28080           1.25364
+     13           0.27667           1.23309           0.30677           1.35005
+     14           0.31929           1.34013           0.31218           1.42554
+     15           0.30931           1.42737           0.33165           1.51798
+     16           0.38216           1.54713           0.38129           1.72532
+     17           0.37919           1.75199           0.38702           1.83536
+     18           0.39307           1.88714           0.39717           2.05344
+     19           0.42318           2.09635           0.42827           2.30216
+     20           0.46976           2.34450           0.43986           2.43853
+     21           0.46400           2.52578           0.47052           2.68014
+     22           0.49071           2.75235           0.52624           2.91992
+     23           0.52274           2.87987           0.53763           3.04548
+     24           0.52147           2.94151           0.56245           3.11386
+     25           0.51981           2.95355           0.55720           3.11810
