@@ -1,0 +1,14 @@
+# Datasets (downloaded by the code) and trained checkpoints
+/data
+*.pt
+*.tmp
+
+# Python and environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs and system files
+*.log
+.DS_Store
