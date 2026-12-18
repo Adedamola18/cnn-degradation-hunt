@@ -6,7 +6,7 @@ All networks are trained from scratch in PyTorch. No pretrained weights and no r
 
 ---
 
-## The question
+## The challenge
 
 He et al. (2016) reported that a deeper plain network can reach a higher training error than a shallower one. The deeper network can copy the shallower one, so this result is an optimization failure. They called it the degradation problem. Residual connections, `H(x) = F(x) + x`, removed it.
 
